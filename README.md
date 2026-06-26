@@ -48,6 +48,31 @@ cp AGENTS.md.template your-project/AGENTS.md
 # 4. Tell your AI agent: "Ship version 1.0.0 to both stores"
 ```
 
+## What it looks like in practice
+
+You're in your terminal. You just finished a feature. You say to your AI agent:
+
+> "Ship version 1.2.0 to both stores."
+
+Your agent reads `STORE_DEPLOYMENT.md` and does the rest:
+
+```
+✓ Bumping version to 1.2.0 in pubspec.yaml
+✓ Building AAB: flutter build appbundle --release
+  → build/app/outputs/bundle/release/app-release.aab (48.2 MB)
+✓ Building IPA: flutter build ipa --release
+  → build/ios/ipa/yourapp.ipa (52.1 MB)
+✓ Uploading to Google Play...
+  → fastlane supply --aab app-release.aab --track production
+  → ✓ Uploaded. Release 1.2.0 is now live on Play Store.
+✓ Uploading to App Store...
+  → xcrun altool --upload-app --type ios --file yourapp.ipa
+  → ✓ Uploaded. Build 1.2.0 is now in App Store Connect.
+✓ Done. Both stores updated. Total time: 4 minutes 12 seconds.
+```
+
+No Xcode. No Android Studio. No Play Console. No CI/CD YAML. Just a markdown file and one command.
+
 ## The pattern: agent-readable infrastructure
 
 This kit demonstrates a broader pattern: **you don't need to build new tools for AI agents — you need to make existing tools readable.**
